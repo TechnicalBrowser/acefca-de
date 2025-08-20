@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>test</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .info {
+      background-color: #111;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>ACERCA DE</h1>
+  <div class="info" id="info">Cargando...</div>
+
+  <script>
+    const infoDiv = document.getElementById('info');
+
+    async function mostrarInfo() {
+      try {
+        // Obtener IP pública
+        const ipRes = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipRes.json();
+        const ip = ipData.ip;
+
+        // Ubicación aproximada usando otra API gratuita
+        const locRes = await fetch(`https://ipapi.co/${ip}/json/`);
+        const locData = await locRes.json();
+
+        infoDiv.innerHTML = `
+          <p><strong>IP Pública:</strong> ${ip}</p>
+          <p><strong>Ciudad:</strong> ${locData.city}</p>
+          <p><strong>Región:</strong> ${locData.region}</p>
+          <p><strong>País:</strong> ${locData.country_name}</p>
+        `;
+      } catch (err) {
+        infoDiv.innerHTML = `<p>Error cargando información</p>`;
+      }
+    }
+
+    mostrarInfo();
+  </script>
+</body>
+</html>
