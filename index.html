@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Información del Cliente</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #0f0;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    #info {
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">Cargando información del cliente…</div>
+
+  <script>
+    async function mostrarInfoCliente() {
+      const infoDiv = document.getElementById('info');
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        const datos = await res.json();
+
+        const ua = navigator.userAgent;
+        const plataforma = navigator.platform;
+        const idioma = navigator.language;
+        const ancho = window.screen.width;
+        const alto = window.screen.height;
+
+        const texto = `
+IP pública:         ${datos.ip}
+País:              ${datos.country_name} (${datos.country_code})
+Región / Estado:   ${datos.region}
+Ciudad:            ${datos.city}
+Código postal:     ${datos.postal || '—'}
+Zona horaria:      ${datos.timezone}
+Moneda:            ${datos.currency}
+ISP / Organización: ${datos.org || datos.organization || '—'}
+Latitud, Longitud: ${datos.latitude}, ${datos.longitude}
+
+--- Dispositivo ---
+Navegador (userAgent): ${ua}
+Plataforma:           ${plataforma}
+Idioma del navegador: ${idioma}
+Resolución de pantalla: ${ancho} × ${alto}
+        `.trim();
+
+        infoDiv.textContent = texto;
+      } catch (err) {
+        infoDiv.textContent = 'Error al obtener información: ' + err;
+      }
+    }
+
+    mostrarInfoCliente();
+  </script>
+</body>
+</html>
